@@ -10,7 +10,18 @@ knowledge_engine:
   include:
     - "../../fm/flexibility_manager.yaml"
     - "./contract.yaml"
-  graph_patterns:
+  graph_patterns:    
+    market:
+      name: "market"
+      description: "Basic information about the market. Used in ANSWER,ASK,POST,REACT. "
+      prefixes:
+        s4city: "https://saref.etsi.org/saref4city/"
+        foaf: "http://xmlns.com/foaf/0.1/" 
+      pattern:
+        - " kb:market rdf:type ubmarket:Market   ; ubmarket:hasAdministrativeArea ?country_uri ; "
+        - " ubmarket:hasMarketType ubmarket:CapacityMarket . "
+        - ' ?country_uri rdf:type s4city:Country ; ubmarket:hasCountryName "Poland" .'
+        
     fm-ts-info-request:
       name: "fm-ts-info-request"
       description:
