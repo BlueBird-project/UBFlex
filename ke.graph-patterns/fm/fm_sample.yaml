@@ -15,6 +15,7 @@ knowledge_engine:
     - "./flexibility_manager.yaml"
     - "../tm/trading_manager.yaml"
     - "../capacity_market/pl/contract.yaml" 
+    - "../capacity_market/pl/notification.yaml"  
   graph_patterns:
     tou-price:
       name: "tou-price"
