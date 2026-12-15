@@ -21,8 +21,8 @@ knowledge_engine:
         om: "http://www.ontology-of-units-of-measure.org/resource/om-2/"
       pattern:
         - "?asset_manager rdf:type foaf:Agent ."
-        - " ?flex_instruction rdf:type s4ener:PPBCInstruction ; s4ener:hasExecutionTime ?ts ; s4ener:relatesToOffer ?flex_offer   . "
-        - " ?flex_offer  s4ener:hasRecipient ?asset_manager ; s4ener:includes ?flex_profile . "
+        - " ?flex_instruction rdf:type s4ener:PPBCInstruction ; s4ener:hasExecutionTime ?ts ; s4ener:relatesToRequest  ?flex_request   . "
+        - " ?flex_request  s4ener:hasRecipient ?asset_manager ; s4ener:includes ?flex_profile . "
         - " ?flex_profile rdf:type s4ener:PowerLimitProfile  ; s4ener:receivesPowerLimit ?power_limit   ."
         - '  ?power_limit rdf:type s4ener:ContractualPowerLimit ;  s4ener:isObligatory "true"^^xsd:boolean; s4ener:hasPowerLimitDuration "PT60M"^^xsd:duration ; '
         - " s4ener:hasContractualConsumptionMax  ?max_consumption ."

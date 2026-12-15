@@ -87,7 +87,7 @@ knowledge_engine:
         saref: "https://saref.etsi.org/core/"
         om: "http://www.ontology-of-units-of-measure.org/resource/om-2/"
       pattern:
-        - " ?flex_request rdf:type s4ener:FlexRequest ;  s4ener:producedBy ?market ;"
+        - " ?flex_request rdf:type s4ener:FlexRequest ;  s4ener:producedBy ?market . "
         - "  ?flex_offer s4ener:relatesToRequest ?flex_request ; s4ener:includes ?flex_profile ; s4ener:producedBy ubmarket:FlexibilityManager;"
         - " s4ener:hasRecipient ?asset_manager ; s4ener:includes  ?dp ."
         - " ?asset_manager rdf:type foaf:Agent . "
@@ -112,7 +112,7 @@ knowledge_engine:
         saref: "https://saref.etsi.org/core/"
         om: "http://www.ontology-of-units-of-measure.org/resource/om-2/"
       pattern:
-        - " ?flex_request rdf:type s4ener:FlexRequest ;  s4ener:producedBy ?market ;"
+        - " ?flex_request rdf:type s4ener:FlexRequest ;  s4ener:producedBy ?market ."
         - "  ?flex_offer s4ener:relatesToRequest ?flex_request ; s4ener:includes ?flex_profile ; s4ener:producedBy ubmarket:TradingManager ;"
         - " s4ener:hasRecipient ?asset_manager ; s4ener:includes  ?flex_dp ; s4ener:includes  ?price_dp ."
         - " ?asset_manager rdf:type foaf:Agent . "

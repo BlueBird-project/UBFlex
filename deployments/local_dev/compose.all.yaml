@@ -1,6 +1,7 @@
 include:
   - "compose.yaml"
   - "sample_compose.yaml"
+  - "cm_compose.yaml"
 services:
   tge-service:
     #image: "registry.paas.psnc.pl/bluebird/tge-dayahead-service:latest"
