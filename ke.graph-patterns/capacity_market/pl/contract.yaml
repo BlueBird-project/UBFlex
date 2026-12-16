@@ -123,7 +123,7 @@ knowledge_engine:
         - " ?flex_dpr saref:hasValue ?flex_value ; saref:isMeasuredIn om:megawatt . "
         - " ?price_dp   rdf:type s4ener:DataPoint ; saref:hasTimestamp ?ts ;"
         - " rdf:type  ubmarket:update_rate_60min ; saref:hasResult ?price_dpr."
-        - " ?price_dpr saref:hasValue ?price_value ; saref:isMeasuredIn  ubmarket:PLNPerKilowatt "    
+        - " ?price_dpr saref:hasValue ?price_value ; saref:isMeasuredIn  ubmarket:PLNPerKilowatt ."    
     contract-ack:
       name: "contract-ack"
       description: " "
