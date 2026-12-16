@@ -21,14 +21,14 @@ services:
   cm-notification-service:
     image: "${REGISTRY_DOMAIN}/${REGISTRY_PROJECT}/cm-notification:${CM_NOTIFICATION_TAG}"
     ports:
-      - "9091:8080"
+      - "9092:8080"
     depends_on:
       - tm-db
       - tm-ke-service
     env_file:
       - path: ".env"
         required: true # default
-      - path: "./env/.env.contract"
+      - path: "./env/.env.notification"
         required: true # default
     environment:
       - KE_REST_ENDPOINT=http://tm-ke-service:8280/rest/
