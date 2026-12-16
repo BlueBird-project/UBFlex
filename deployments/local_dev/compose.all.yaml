@@ -7,7 +7,7 @@ services:
     #image: "registry.paas.psnc.pl/bluebird/tge-dayahead-service:latest"
     image: "registry.paas.psnc.pl/bluebird/tge-dayahead-service:${TGE_TAG}"
     ports:
-      - "11002:8080"
+      - "19093:8080"
     depends_on:
       - tm-db
       - tm-ke-service

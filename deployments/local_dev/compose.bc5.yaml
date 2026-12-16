@@ -7,7 +7,7 @@ services:
     #image: "registry.paas.psnc.pl/bluebird/tge-dayahead-service:latest"
     image: "registry.paas.psnc.pl/bluebird/tge-dayahead-service:${TGE_TAG}"
     ports:
-      - "11002:8080"
+      - "19093:8080"
     depends_on:
       - tm-db
       - tm-ke-service
@@ -25,7 +25,7 @@ services:
   bc5-fm-service:
     image: "${REGISTRY_DOMAIN}/${REGISTRY_PROJECT}/bc5-smartclient:${BC5_TAG}"
     ports:
-      - "9092:8080"
+      - "19095:8080"
     depends_on:
       - tm-db
       - tm-ke-service
