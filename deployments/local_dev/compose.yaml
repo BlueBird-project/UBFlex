@@ -85,8 +85,10 @@ services:
     image: ghcr.io/tno/knowledge-engine/smart-connector:1.5.0
     environment:
       KE_RUNTIME_PORT: 8280
-      KE_KB_WAIT_TIMEOUT: 15
-      KE_HTTP_TIMEOUT: 10
+      KE_KB_WAIT_TIMEOUT: 45
+      KE_HTTP_TIMEOUT: 20
+#      KE_KB_WAIT_TIMEOUT: 30000
+#      KE_HTTP_TIMEOUT: 30000
       # documentation about these configuration property can be found in the SmartConnectorConfig class
 #      ke.runtime.port = 8081
 #      ke.runtime.exposed.url = http://${ke.runtime.hostname}:${ke.runtime.port}
