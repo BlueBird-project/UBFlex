@@ -94,7 +94,7 @@ knowledge_engine:
         - " ?flex_profile rdf:type s4ener:PowerLimitProfile ; saref:profileHasPrice ?profile_price . "
         - " ?profile_price saref:hasValue ?price ; saref:isMeasuredIn ubmarket:PLN . "
         - " ?dp   rdf:type s4ener:DataPoint ; saref:hasTimestamp ?ts ;"
-        - " rdf:type  ubmarket:update_rate_60min ; saref:hasResult ?dpr."
+        - " rdf:type  ubmarket:update_rate_60min ; saref:hasResult ?dpr ."
         - " ?dpr saref:hasValue ?value ; saref:isMeasuredIn om:megawatt . "
     price-offer:
       name: "price-offer"

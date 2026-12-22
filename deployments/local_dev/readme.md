@@ -1,57 +1,61 @@
-
 ## Service Description
 
 ### ENTSO-E
 
-#### Docker configuration 
+#### Docker configuration
 
 Service documentation is [here](https://github.com/BlueBird-project/tm-market-plugins/blob/main/entso-e/README.md)
 
-List of ENTSO-E market/region codes is [here](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC)
-
+List of ENTSO-E market/region codes
+is [here](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC)
 
 Configuration:
-1. Obtain API Token (ENTSOE_TOKEN) ( [acquire token](https://www.amsleser.no/blog/post/21-obtaining-api-token-from-entso-e) ) 
-2. Set API Token in [./env/.env.secrets](./env/.env.secrets)
-3. Configure markets [./docker/entsoe-service/entsoe.yaml](./docker/entsoe-service/entsoe.yaml) ([market codes](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC))
 
+1. Obtain API Token (
+   ENTSOE_TOKEN) ( [acquire token](https://www.amsleser.no/blog/post/21-obtaining-api-token-from-entso-e) )
+2. Set API Token in [./env/.env.secrets](./env/.env.secrets)
+3. Configure
+   markets [./docker/entsoe-service/entsoe.yaml](./docker/entsoe-service/entsoe.yaml) ([market codes](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC))
 
 #### Additional information
 
- * Service on start loads prices for the last 5 days for the configured markets
+* Service on start loads prices for the last 5 days for the configured markets
 
-###  Trading Manager
+### Trading Manager
 
-Service documentation is [here](https://github.com/BlueBird-project/trading-manager/blob/main/tm-service/README.md) 
+Service documentation is [here](https://github.com/BlueBird-project/trading-manager/blob/main/tm-service/README.md)
 
 #### Docker Configuration
 
-Sample TM configuration with subscribed country markets ( `'app.country_list'`) can be found [here (configuration loaded in compose.yaml)](./docker/trading-manager/app_config.yaml)
+Sample TM configuration with subscribed country markets ( `'app.country_list'`) can be
+found [here (configuration loaded in compose.yaml)](./docker/trading-manager/app_config.yaml)
 and  [here](./docker/trading-manager/config.yaml)
 
 Set subcribed countries:
+
 ```yaml
 
-  country_list:
-    - "Poland"
-    - "Spain"
-    - "Germany"
-    - "Belgium"
-    - "Austria"
+country_list:
+  - "Poland"
+  - "Spain"
+  - "Germany"
+  - "Belgium"
+  - "Austria"
 
 ```
+
 ### Sample FM Service
 
-This service provides sample Flexibility Manager Smart Client implementation with sample interactions fed with random data.
-Docker configuration is [here](./docker/fm-service/Dockerfile) and FM service sources are located [here](./docker/fm-service/examples)   
+This service provides sample Flexibility Manager Smart Client implementation with sample interactions fed with random
+data.
+Docker configuration is [here](./docker/fm-service/Dockerfile) and FM service sources are
+located [here](./docker/fm-service/examples)
 
-
-### Sample DT service 
+### Sample DT service
 
 This service provides sample DM Smart Client implementation with sample interactions fed with random data.
-Docker configuration is [here](./docker/dt-service/Dockerfile) and FM service sources are located[here](./docker/dt-service/examples)  
-
-
+Docker configuration is [here](./docker/dt-service/Dockerfile) and FM service sources are
+located[here](./docker/dt-service/examples)
 
 ### PGAdmin (DB web gui)
 
@@ -71,8 +75,6 @@ database: postgres
 schema: public
 ```
 
-
-
 ## Docker images
 
 Root directory: `local_dev`
@@ -82,6 +84,7 @@ Download & import docker images [here](#download-images)
 ### Build
 
 Set env variables
+
 ```shell
 ./set-env.ps1
 ```
@@ -89,10 +92,10 @@ Set env variables
 ```yaml
 docker-compose -p local -f compose.yaml --env-file .env build
 
-#with samples:
+  #with samples:
 docker-compose -p local -f sample_compose.yaml --env-file .env build
 
-#samples + tge
+  #samples + tge
 docker-compose -p local -f compose.all.yaml --env-file .env --env-file ./env/.env.secrets  build
 
 ```
@@ -103,11 +106,11 @@ docker-compose -p local -f compose.all.yaml --env-file .env --env-file ./env/.en
 docker-compose -p local -f compose.yaml --env-file .env create
 docker-compose -p local -f compose.yaml --env-file .env start
 
-#with samples:
+  #with samples:
 docker-compose -p local -f sample_compose.yaml --env-file .env create
 docker-compose -p local -f sample_compose.yaml --env-file .env start
 
-#samples + tge service
+  #samples + tge service
 docker-compose -p local -f compose.all.yaml --env-file .env --env-file ./env/.env.secrets  create
 docker-compose -p local -f compose.all.yaml --env-file .env --env-file ./env/.env.secrets  start 
 ```
@@ -127,7 +130,7 @@ https://box.pionier.net.pl/d/7603fc382fa74e89a490/
  
 
 ```
- 
+
 ### import image
 
 ```shell
@@ -146,20 +149,44 @@ docker load -i .\images\bluebird.tge-dayahead-service_latest.ta
 
 ### export image
 
-```shell
+```shell entsoe-img
+docker save -o "./images/local-entsoe-service.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/local-entsoe-service:latest" 
+docker save -o "./images/base-entsoe-service.$Env:ENTSO_E_TAG.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/tm-entsoe-service:$Env:ENTSO_E_TAG" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/tm-entsoe-service:latest" 
+docker save -o "./images/base-entsoe-service.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/tm-entsoe-service:latest" 
+
+
+```
+
+```shell dt-imgs
 
 docker save -o "./images/trading-manager.$Env:TM_TAG.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/trading-manager:$Env:TM_TAG"
 docker save -o "./images/trading-manager.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/trading-manager:$Env:TM_TAG" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/trading-manager:latest"
-docker save -o "./images/local-entsoe-service.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/local-entsoe-service:latest" 
-
-
-docker save -o "./images/base-entsoe-service.$Env:ENTSO_E_TAG.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/tm-entsoe-service:$Env:ENTSO_E_TAG" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/tm-entsoe-service:latest" 
-docker save -o "./images/base-entsoe-service.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/tm-entsoe-service:latest" 
 
 
 docker save -o "./images/local-dt-service.tar"  "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/local-dt-service:latest" 
 docker save -o "./images/local-fm-service.tar"  "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/local-fm-service:latest" 
 ```
+
+```shell capacity
+
+
+docker save -o "./images/cm-notification-service.$Env:ENTSO_E_TAG.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/cm-notification-service:$Env:CM_NOTIFICATION_TAG" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/cm-notification-service:latest" 
+docker save -o "./images/cm-notification-service.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/cm-notification-service:latest" 
+
+
+docker save -o "./images/cm-contract-service.$Env:ENTSO_E_TAG.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/cm-contract-service:$Env:CM_CONTRACT_TAG" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/cm-contract-service:latest" 
+docker save -o "./images/cm-contract-service.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/cm-contract-service:latest" 
+```
+
+
+```shell bc5
+
+ 
+docker save -o "./images/bc5-fm-service.$Env:ENTSO_E_TAG.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/bc5-fm-service:$Env:BC5_TAG" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/bc5-fm-service:latest" 
+docker save -o "./images/bc5-fm-service.latest.tar" "$Env:REGISTRY_DOMAIN/$Env:REGISTRY_PROJECT/bc5-fm-service:latest" 
+```
+
+ 
 
 ## Manage sample Digital Twin and Flexibility Manager Smart Client dockers
 
